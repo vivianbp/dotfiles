@@ -30,6 +30,8 @@
   
   # programs.claude-dim.enable = true;
 
+  programs.zhist.enable = true;
+
   # javacard: see ../misc/smartcard.nix. Card credential for sudo
   # (pamu2fcfg -N -o pam://karax -i pam://karax -u vboysepe; public data only):
   environment.etc."u2f_mappings".text = ''
