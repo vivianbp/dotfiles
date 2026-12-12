@@ -4,6 +4,8 @@
     ../hardwareConfig/kerrigan-hw.nix
     ../hardwareConfig/kerrigan-disk.nix
     ../misc/zfs.nix
+    ../misc/podman.nix
+    ../misc/dotfiles-snapshot.nix
   ];
 
   networking.hostName = "kerrigan";
