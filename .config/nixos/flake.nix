@@ -117,6 +117,7 @@
           ./harmonia.nix
           inputs.sops-nix.nixosModules.sops
           ./misc/winapps-host.nix
+          ./misc/claude-tmux.nix
           ./misc/gpu-passthrough.nix
           # ./windowManager/niri.nix/
           ./nvidia.nix
