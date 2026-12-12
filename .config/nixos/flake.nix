@@ -68,6 +68,11 @@
           ./desktop.nix
           ./laptop.nix
           ./misc/thunderbolt.nix
+          ./misc/smartcard.nix
+          ./misc/zhist.nix
+          inputs.sops-nix.nixosModules.sops
+          ./misc/eduroam.nix
+
           # ../../projects/noctaliaplugin/module.nix # programs.claude-dim; imported everywhere so disabling cleans up
 
           # refind-mod.nixosModules.refind
@@ -112,6 +117,7 @@
           ./harmonia.nix
           inputs.sops-nix.nixosModules.sops
           ./misc/winapps-host.nix
+          ./misc/claude-tmux.nix
           ./misc/gpu-passthrough.nix
           # ./windowManager/niri.nix/
           ./nvidia.nix
