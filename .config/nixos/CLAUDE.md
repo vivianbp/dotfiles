@@ -38,6 +38,8 @@ This is a multi-host NixOS flake managing 5 machines. All systems are `x86_64-li
 | `karax` | ThinkPad laptop | Intel, LUKS, IIO sensors, niri WM, nix-index, catppuccin |
 | `blade` | Desktop | Intel, NVIDIA (offload mode), disko, niri WM, catppuccin |
 | `kerrigan` | Server | disko, acts as distributed build server for other hosts |
+| `talandar` | Laptop | disko, niri, home-manager |
+| `htpc`, `amdroidtv` | HTPC | disko, `htpc.nix` |
 
 ### Flake Structure
 
@@ -70,6 +72,23 @@ Defined in `starship.nix` using `networking.hostName` to pick a color per host:
 ### Distributed Builds
 
 `buildClient.nix` configures `nix.distributedBuilds` pointing to kerrigan (SSH user `nix-ssh`, 8 jobs, `x86_64-linux` feature). `buildServer2.nix` enables `nix.sshServe` on kerrigan with authorized keys for blade and terra builders.
+
+## Git: dotfiles bare repo
+
+This folder is not its own git repo. It is tracked in the dotfiles bare repo `~/.cfg` (worktree `$HOME`, remote GitHub `vivianbp/dotfiles`, branch `main`) via the zsh alias `config` (`git --git-dir=$HOME/.cfg --work-tree=$HOME`). From a tool shell use `GIT_DIR=~/.cfg GIT_WORK_TREE=~ git ...`. `status.showUntrackedFiles=no`, so new files only show with `git status -uall -- .config/nixos`. Edits are often made on karax and pushed; a machine's copy can be behind, so check `git fetch origin main` + `git log HEAD..FETCH_HEAD` before touching shared files (`flake.nix`, `configuration.nix`, `programs.nix`).
+
+### Snapshot branches `test/<host>`
+
+`misc/dotfiles-snapshot.nix` runs on `nixos-rebuild switch`/`test` (activation script, gated on `NIXOS_ACTION`, not at boot) and pushes the working tree (HEAD + tracked edits + new non-ignored files under `.config/nixos`, minus `lockfiles/`) to `origin/test/<host>` via a temp index; HEAD/index/files are untouched. Chains snapshots while HEAD is unchanged, force-resets once HEAD moves; no push if nothing changed. Last pushed snapshot is `refs/dotfiles-snapshot/<host>`. Runs as vboysepe, 30 s timeout, never fails the switch. Manual: `dotfiles-snapshot`. Pick up elsewhere: `config fetch origin test/<host>` then diff/cherry-pick `FETCH_HEAD`.
+
+## kerrigan containers
+
+Docker is rootful (`/var/run/docker.sock`, user in `docker` group); winapps (`misc/winapps-host.nix`) uses the docker oci-containers backend. `misc/podman.nix` adds podman (rootless capable, `dockerCompat = false` since it would clash with docker, weekly autoprune, `podman-compose`).
+
+## Current state (2026-12-11)
+
+- On kerrigan: `misc/podman.nix` and `misc/dotfiles-snapshot.nix` created and imported in `hostnameConfig/kerrigan-config.nix`; dry-build passes. Not switched, not committed (kerrigan's copy was 7 commits behind origin/main; pull first). Snapshot `8cc48e7` was pushed once by hand to `test/kerrigan`.
+- To do: import `./misc/dotfiles-snapshot.nix` from `configuration.nix` (do it on karax, which has the newer copy) so every host snapshots.
 
 ## Known Issues (from theres-a-lot-of-frolicking-moon.md)
 
