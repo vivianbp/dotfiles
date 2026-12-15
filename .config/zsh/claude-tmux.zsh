@@ -116,6 +116,18 @@ cc() {
   _cc_open "$dir" 1 "$(_cc_cmd "$dir" "claude ${(j: :)${(q)@}}")"
 }
 
+ccd() {
+  (cd "$1" && shift && cc "$@")
+}
+
+ccdd() {
+  local dir="${1:a}"; shift
+  [[ -d $dir ]] || { echo "ccdd: no such dir: $dir"; return 1; }
+  _cc_register "$dir"
+  _cc_open "$dir" 0 "$(_cc_cmd "$dir" "claude ${(j: :)${(q)@}}")"
+  echo "ccdd: started $dir"
+}
+
 ccr() {
   [[ $1 == -h || $1 == --help ]] && { _cc_usage ccr; return 0; }
   cc --resume "$@"
@@ -221,3 +233,4 @@ alias tka='tmux kill-server'
 
 _tm_sessions() { compadd -- ${(f)"$(tmux list-sessions -F '#S' 2>/dev/null)"} }
 (( $+functions[compdef] )) && compdef _tm_sessions tm tk
+return 0   # sourced via `source file && fn` in systemd; the compdef test above returns 1 under zsh -c
