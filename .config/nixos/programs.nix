@@ -117,6 +117,7 @@
     udiskie
     udisks2
     usbutils
+    openssl
     pciutils
     bluetui
     bluez
@@ -151,6 +152,8 @@
     transmission_4-qt
     cider-2
     # plex-desktop
+    xpra
+    waypipe
 
     ###### Web Browsers ######
     firefox
@@ -160,6 +163,7 @@
     discord
     signal-desktop
     slack
+    teams-for-linux
     zoom-us
 
     ###### Productivity / Office ######
