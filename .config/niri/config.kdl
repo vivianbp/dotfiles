@@ -762,8 +762,8 @@ workspace "chat" {
     // {# if SYSTEM.hostname == "fog" #}
     //<yolk> open-on-output "DP-2"
 }
-workspace "zen" {
-}
+// workspace "zen" {
+// }
 workspace "code" {
 }
 // workspace "steam" {
@@ -787,13 +787,13 @@ window-rule {
 // window-rule {
 //     default-column-width { proportion 1.0; }
 // }
-window-rule {
-    match at-startup=true app-id=r#"^app\.zen_browser\.zen$"#
+// window-rule {
+    // match at-startup=true app-id=r#"^app\.zen_browser\.zen$"#
          
     // {# if SYSTEM.hostname == "fog" #}
     //<yolk> open-on-output "DP-1"
-    open-on-workspace "zen"
-}
+    // open-on-workspace "zen"
+// }
 window-rule {
     match at-startup=true app-id=r#"^code$"#
 
