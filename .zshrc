@@ -122,4 +122,6 @@ if [ "$PWD" = "$HOME/.config/nixos" ]; then
     export GIT_WORK_TREE="$HOME"
 fi
 export ZSHRC=yes
-# echo "Welcome to $(hostname)!"
+
+
+alias sk="ssh kerrigan"
