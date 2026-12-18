@@ -21,4 +21,18 @@
     maxJobs = 8;
     supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
   }];
+
+
+
+  nix.settings = {
+    substituters = [
+      "http://10.0.1.177:5000?priority=10"
+      "http://kerrigan.kity.love:5000"
+    ];
+    trusted-public-keys = [
+      "kerrigan.local:fg3tlyeJqGWEzz355TcSE6zuEQmm137FiSEjLPAaZoQ="
+    ];
+  };
+  # ...existing distributedBuilds / extraOptions / buildMachines unchanged
+
 }
