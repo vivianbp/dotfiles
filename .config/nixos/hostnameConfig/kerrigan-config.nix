@@ -14,6 +14,7 @@
 
   services.claudeTmux.enable = true; # restore Claude tmux tabs at boot, hourly snapshot
   services.claudeRouteWatch.enable = true; # route work from stickynotes board to each project's Claude (tmux window)
+  services.claudeRouteWatch.createDirs = true; # also make ~/projects/<name> when a project is new on the board
 
   nix.settings.tarball-ttl = 86400; # cache flake inputs for 24h; prevents nix develop from hitting network on every remote build invocation
   

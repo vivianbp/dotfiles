@@ -9,6 +9,11 @@ creation_rules:
       - age:
           - *user
           - *kerrigan
+  - path_regex: secrets/newt\.yaml$
+    key_groups:
+      - age:
+          - *user
+          - *kerrigan
   - path_regex: secrets/eduroam\.yaml$
     key_groups:
       - age:
