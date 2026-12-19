@@ -45,6 +45,16 @@ in
     services.newt = {
       enable = true;
       environmentFile = config.sops.templates."newt.env".path;
+      # Docker discovery: lists containers in the Pangolin dashboard and reads pangolin.* labels
+      settings.docker-socket = "unix:///var/run/docker.sock";
+    };
+
+    # The socket is root:docker. The upstream unit uses DynamicUser + PrivateUsers, which hides
+    # supplementary groups, so join docker and turn PrivateUsers off. NOTE: docker socket access
+    # is effectively root on this host; delete these lines and docker-socket above to turn it off.
+    systemd.services.newt.serviceConfig = {
+      SupplementaryGroups = [ "docker" ];
+      PrivateUsers = lib.mkForce false;
     };
   };
 }
