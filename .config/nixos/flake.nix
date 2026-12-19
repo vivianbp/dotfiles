@@ -117,6 +117,7 @@
           ./harmonia.nix
           inputs.sops-nix.nixosModules.sops
           ./misc/winapps-host.nix
+          ./misc/newt.nix
           ./misc/claude-tmux.nix
           ./misc/claude-route-watch.nix
           ./misc/gpu-passthrough.nix
