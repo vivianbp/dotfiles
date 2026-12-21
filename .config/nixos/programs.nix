@@ -96,6 +96,7 @@
     screen
     service-wrapper
     which
+    gh
     # node, esphome, rustup, etc in dev shells
 
     ###### Editors ######
