@@ -111,6 +111,7 @@ chpwd() {
 
 # Claude + tmux helpers (cc, ccall, ccfix, tm, ...) — run `cchelp`
 [[ -r ~/.config/zsh/claude-tmux.zsh ]] && source ~/.config/zsh/claude-tmux.zsh
+[[ -r ~/.config/zsh/claude-ephemeral.zsh ]] && source ~/.config/zsh/claude-ephemeral.zsh
 
 
 export PATH=/home/vboysepe/.local/bin:$PATH
