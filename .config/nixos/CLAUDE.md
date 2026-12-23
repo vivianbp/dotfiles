@@ -45,7 +45,7 @@ This is a multi-host NixOS flake managing 5 machines. All systems are `x86_64-li
 
 `flake.nix` defines all 5 `nixosConfigurations`. Each system receives `specialArgs = { inherit inputs; }` so all flake inputs are accessible in module files.
 
-**Key inputs:** `nixpkgs` (26.05 stable), `nixpkgs-unstable`, `home-manager` (release-26.05), `niri-flake`, `disko`, `catppuccin`, `nix-index-database`, `claude-desktop`, `humble-manager`.
+**Key inputs:** `nixpkgs` (26.05 stable, being upgraded to 26.11), `nixpkgs-unstable`, `home-manager` (release-26.05, moving to release-26.11), `niri-flake`, `disko`, `catppuccin`, `nix-index-database`, `claude-desktop`, `humble-manager`.
 
 Several packages in `programs.nix` are pulled from `pkgsUnstable`: `telegram-desktop`, `code-cursor`, `noctalia-shell`, `opencode`.
 
@@ -85,7 +85,9 @@ This folder is not its own git repo. It is tracked in the dotfiles bare repo `~/
 
 Docker is rootful (`/var/run/docker.sock`, user in `docker` group); winapps (`misc/winapps-host.nix`) uses the docker oci-containers backend. `misc/podman.nix` adds podman (rootless capable, `dockerCompat = false` since it would clash with docker, weekly autoprune, `podman-compose`).
 
-## Current state (2026-12-11)
+## Current state (2026-12-22)
+
+- Upgrading all hosts from NixOS 26.05 to 26.11 (nixpkgs and home-manager `release-26.11`, plus `system.stateVersion` stays unchanged). Dry-build each host after bumping the inputs.
 
 - On kerrigan: `misc/podman.nix` and `misc/dotfiles-snapshot.nix` created and imported in `hostnameConfig/kerrigan-config.nix`; dry-build passes. Not switched, not committed (kerrigan's copy was 7 commits behind origin/main; pull first). Snapshot `8cc48e7` was pushed once by hand to `test/kerrigan`.
 - To do: import `./misc/dotfiles-snapshot.nix` from `configuration.nix` (do it on karax, which has the newer copy) so every host snapshots.

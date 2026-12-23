@@ -94,6 +94,12 @@
 
   };
   services.avahi = {
+    # settings = {
+    #   publish-domain = true;
+    #   publish-workstation = true;
+    #   publish-addresses = true;
+    #   disable-publishing = false;
+    # };
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
