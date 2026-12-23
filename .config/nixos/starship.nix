@@ -93,6 +93,8 @@ in
         "Downloads" = "";
         "Music" = "";
         "Pictures" = "";
+        # ~/projects (and subfolders): fa-code nerd font icon
+        "projects" = "";
       };
       git_branch = {
         symbol = "";
