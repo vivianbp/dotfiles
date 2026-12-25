@@ -92,7 +92,9 @@ FOLDER_HISTORY_DIRS=(
   "/home/vboysepe/.config"
 )
 
-chpwd() {
+# Skipped where zhist is installed: it records the directory itself, and
+# setting HISTFILE here would turn native history files back on.
+(( $+commands[zhist] )) || chpwd() {
   # Save and pop the current history stack entry before switching
   fc -P 2>/dev/null
 

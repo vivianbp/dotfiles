@@ -12,6 +12,8 @@
 
   virtualisation.docker.enable = true;
 
+  programs.zhist.enable = true;
+
   services.claudeTmux.enable = true; # restore Claude tmux tabs at boot, hourly snapshot
   services.claudeRouteWatch.enable = true; # route work from stickynotes board to each project's Claude (tmux window)
   services.claudeRouteWatch.createDirs = true; # also make ~/projects/<name> when a project is new on the board

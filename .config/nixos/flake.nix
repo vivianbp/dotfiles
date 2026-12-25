@@ -121,6 +121,7 @@
           ./misc/claude-tmux.nix
           ./misc/claude-route-watch.nix
           ./misc/gpu-passthrough.nix
+          ./misc/zhist.nix
           # ./windowManager/niri.nix/
           ./nvidia.nix
           inputs.nix-index-database.nixosModules.nix-index
